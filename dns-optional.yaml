@@ -1,0 +1,35 @@
+# Optional: requires an existing working PROXY group.
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - localhost
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  respect-rules: true
+  prefer-h3: false
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  direct-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  direct-nameserver-follow-policy: false
+  nameserver:
+  - https://dns.google/dns-query#PROXY
+  - https://cloudflare-dns.com/dns-query#PROXY
+  nameserver-policy:
+    +.cn:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.hihonorcloud.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query

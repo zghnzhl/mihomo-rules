@@ -1,0 +1,48 @@
+# Merge into your existing config, not a node subscription.
+# Required existing outbound groups: AI, Telegram, PROXY.
+rule-providers:
+  ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zghnzhl/mihomo-rules/main/rules/ai.yaml
+    path: ./ruleset/feng-ai.yaml
+    interval: 86400
+  telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zghnzhl/mihomo-rules/main/rules/telegram.yaml
+    path: ./ruleset/feng-telegram.yaml
+    interval: 86400
+  overseas:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zghnzhl/mihomo-rules/main/rules/overseas.yaml
+    path: ./ruleset/feng-overseas.yaml
+    interval: 86400
+  cn-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zghnzhl/mihomo-rules/main/rules/cn-direct.yaml
+    path: ./ruleset/feng-cn-direct.yaml
+    interval: 86400
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR6,::1/128,DIRECT,no-resolve
+- IP-CIDR6,fc00::/7,DIRECT,no-resolve
+- IP-CIDR6,fe80::/10,DIRECT,no-resolve
+- DOMAIN-SUFFIX,localhost,DIRECT
+- DOMAIN-SUFFIX,local,DIRECT
+- RULE-SET,ai,AI
+- RULE-SET,telegram,Telegram
+- RULE-SET,overseas,PROXY
+- RULE-SET,cn-direct,DIRECT
+- GEOIP,CN,DIRECT,no-resolve
+- MATCH,PROXY
